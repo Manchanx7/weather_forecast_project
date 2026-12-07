@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import About from './pages/About.jsx';
@@ -15,7 +14,7 @@ export default function App() {
   const [cityId, setCityId] = useLocalStorage('skycast-city', CITIES[0].id);
   const [unit, setUnit] = useLocalStorage('skycast-temperature-unit', 'celsius');
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <div className="app-frame">
         <Navbar />
         <Routes>
